@@ -211,12 +211,15 @@
 
   <!-- ===== FOOD ===== -->
   <section class="view" id="v-food">
-    <div class="card"><div class="pad" style="padding-bottom:0">
-      <input type="text" id="q" placeholder="Search a food — paneer, samosa, beer…" autocomplete="off">
-    </div><div class="pad" style="padding-top:9px;font-size:13px;color:var(--ink3)">
-      Tap <b>+</b> to add it to today. The small number is protein per 100 kcal — higher is better for you.
+    <div class="card"><div class="pad">
+      <div class="seg" id="s-fmode" style="width:100%;margin-bottom:11px">
+        <button data-m="meals" class="on" style="flex:1">My meals</button>
+        <button data-m="items" style="flex:1">Single foods</button>
+      </div>
+      <input type="text" id="q" placeholder="Search…" autocomplete="off">
+      <div style="padding-top:9px;font-size:13px;color:var(--ink3)" id="fhint"></div>
     </div></div>
-    <div class="card" id="foodlist"></div>
+    <div id="foodlist"></div>
   </section>
 
   <!-- ===== TRAIN ===== -->
@@ -373,18 +376,51 @@ function drawLog(){
     Nothing logged. Go to <b>Food</b> and tap + on what you ate. Target ${P} g protein,
     about ${kTarget} kcal ${isWknd?'(weekend day — you have a 4,200 pool across Sat+Sun)':''}.</span>`));
 }
+let FMODE='meals';
+$$('#s-fmode button').forEach(b=>b.onclick=()=>{
+  FMODE=b.dataset.m;
+  $$('#s-fmode button').forEach(x=>x.className=x===b?'on':'');
+  drawFoods($('#q').value);
+});
+
+function addRow(name,p,k,sub){
+  const r=el('div','fi',`<div class="nm">${name}<small>${sub}</small></div>`);
+  const b=el('button','add','<span class="mi">add</span>');
+  b.onclick=()=>{ day(TODAY).log.push({n:name,p:p,k:k}); save(); drawLog();
+    b.innerHTML='<span class="mi">checklist</span>';
+    setTimeout(()=>b.innerHTML='<span class="mi">add</span>',700); };
+  r.append(b); return r;
+}
+
 function drawFoods(q){
-  const L=$('#foodlist'); L.innerHTML='';
-  const list=FOODS.filter(f=>f.n.toLowerCase().includes(q.toLowerCase())).slice(0,80);
-  if(!list.length){ L.append(el('div','pad','<span style="color:var(--ink3)">Nothing matches.</span>')); return; }
-  list.forEach(f=>{
-    const dens=f.k?(f.p/f.k*100).toFixed(1):'0';
-    const r=el('div','fi',`<div class="nm">${f.n}<small>${f.p} g protein · ${f.k} kcal · ${dens} g/100kcal</small></div>`);
-    const b=el('button','add','<span class="mi">add</span>');
-    b.onclick=()=>{ day(TODAY).log.push({n:f.n,p:f.p,k:f.k}); save(); drawLog();
-      b.innerHTML='<span class="mi">checklist</span>'; setTimeout(()=>b.innerHTML='<span class="mi">add</span>',700); };
-    r.append(b); L.append(r);
-  });
+  const L=$('#foodlist'); L.innerHTML=''; q=(q||'').toLowerCase();
+  $('#q').placeholder = FMODE==='meals' ? 'Search your meals…' : 'Search a food — paneer, samosa, beer…';
+  $('#fhint').innerHTML = FMODE==='meals'
+    ? 'One tap logs the whole meal. <b>V</b> = fine on Navratri and Ganesh Chaturthi.'
+    : 'The last number is protein per 100 kcal — higher is better for you.';
+
+  if(FMODE==='meals'){
+    const ms=(PLAN.meals||[]).filter(m=>(m.n+' '+m.g+' '+m.id).toLowerCase().includes(q));
+    if(!ms.length){ L.append(el('div','card').appendChild(el('div','pad',
+      '<span style="color:var(--ink3)">Nothing matches.</span>')).parentNode); return; }
+    let group=null, card=null;
+    ms.forEach(m=>{
+      if(m.g!==group){
+        group=m.g;
+        L.append(el('h2',null,group));
+        card=el('div','card'); L.append(card);
+      }
+      card.append(addRow(`${m.id} · ${m.n}`, m.p, m.k,
+        `${m.p} g protein · ${m.k} kcal${m.v?' · <b style="color:var(--ok)">V</b>':''}`));
+    });
+    return;
+  }
+
+  const card=el('div','card'); L.append(card);
+  const list=FOODS.filter(f=>f.n.toLowerCase().includes(q)).slice(0,80);
+  if(!list.length){ card.append(el('div','pad','<span style="color:var(--ink3)">Nothing matches.</span>')); return; }
+  list.forEach(f=>card.append(addRow(f.n, f.p, f.k,
+    `${f.p} g protein · ${f.k} kcal · ${f.k?(f.p/f.k*100).toFixed(1):'0'} g/100kcal`)));
 }
 $('#q').oninput=e=>drawFoods(e.target.value);
 

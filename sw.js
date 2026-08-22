@@ -1,5 +1,5 @@
 // bump CACHE when the shell (index.html / sw.js / icons) changes
-const CACHE = 'fitplan-v2';
+const CACHE = 'fitplan-v3';
 const SHELL = ['./','./index.html','./manifest.webmanifest',
                './plan.json','./foods.json',
                './assets/icons.woff2','./assets/icon-180.png',

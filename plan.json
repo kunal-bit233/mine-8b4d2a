@@ -1,7 +1,7 @@
 {
-  "version": 2,
+  "version": 3,
   "updated": "2026-08-22",
-  "whatsNew": "Fixed check-in colours: green now only means the answer you want",
+  "whatsNew": "Food tab now has My Meals - one tap logs a whole meal from your plan",
   "targets": {
     "kcalWeekday": 1750,
     "kcalWeekendPool": 4200,
@@ -71,6 +71,297 @@
       "to": 24,
       "kcal": 250,
       "p": 25
+    }
+  ],
+  "meals": [
+    {
+      "g": "Breakfast",
+      "id": "B1",
+      "n": "3 eggs any style + 1 mixed roti + ½ katori curd",
+      "k": 410,
+      "p": 26
+    },
+    {
+      "g": "Breakfast",
+      "id": "B2",
+      "n": "Besan cheela ×2 + 2 boiled eggs + ½ katori curd",
+      "k": 400,
+      "p": 26
+    },
+    {
+      "g": "Breakfast",
+      "id": "B3",
+      "n": "Peanut upma ½ cup + 3 boiled eggs",
+      "k": 400,
+      "p": 24
+    },
+    {
+      "g": "Breakfast",
+      "id": "B4",
+      "n": "Paneer bhurji 80 g + 1 mixed roti + 1 egg",
+      "k": 435,
+      "p": 26
+    },
+    {
+      "g": "Breakfast",
+      "id": "B5",
+      "n": "Running late: oats 35 g + milk 200 ml + 1 scoop whey",
+      "k": 380,
+      "p": 35,
+      "v": true
+    },
+    {
+      "g": "Breakfast",
+      "id": "B6",
+      "n": "Veg day: paneer bhurji 100 g + 1 roti + ½ katori curd",
+      "k": 435,
+      "p": 28,
+      "v": true
+    },
+    {
+      "g": "11:30",
+      "id": "M1",
+      "n": "3 boiled eggs",
+      "k": 210,
+      "p": 18
+    },
+    {
+      "g": "11:30",
+      "id": "M2",
+      "n": "Curd 200 g + 1 tbsp seeds + 1 guava",
+      "k": 220,
+      "p": 13,
+      "v": true
+    },
+    {
+      "g": "11:30",
+      "id": "M3",
+      "n": "2 boiled eggs + 1 orange",
+      "k": 210,
+      "p": 13
+    },
+    {
+      "g": "11:30",
+      "id": "M4",
+      "n": "Sattu drink 35 g + 1 boiled egg",
+      "k": 200,
+      "p": 13
+    },
+    {
+      "g": "Lunch",
+      "id": "L1",
+      "n": "Chicken curry 150 g + 2 mixed roti + salad",
+      "k": 500,
+      "p": 44
+    },
+    {
+      "g": "Lunch",
+      "id": "L2",
+      "n": "Fish curry 150 g + 1 katori rice + salad",
+      "k": 385,
+      "p": 36
+    },
+    {
+      "g": "Lunch",
+      "id": "L3",
+      "n": "Soya chunks sabzi + 2 roti + ½ curd + salad",
+      "k": 475,
+      "p": 27,
+      "v": true
+    },
+    {
+      "g": "Lunch",
+      "id": "L4",
+      "n": "Paneer sabzi 80 g + 1½ roti + ½ curd + salad",
+      "k": 470,
+      "p": 26,
+      "v": true
+    },
+    {
+      "g": "Lunch",
+      "id": "L5",
+      "n": "Dal 1½ katori + bhindi/bharta + 1½ roti + curd + salad",
+      "k": 510,
+      "p": 25,
+      "v": true
+    },
+    {
+      "g": "Lunch",
+      "id": "L6",
+      "n": "Rajma or chana 1½ + rice + curd + salad",
+      "k": 420,
+      "p": 18,
+      "v": true
+    },
+    {
+      "g": "Lunch",
+      "id": "L7",
+      "n": "Weekend order: chicken tikka 6 pc + 2 tandoori roti + salad + raita",
+      "k": 575,
+      "p": 53
+    },
+    {
+      "g": "5:30 pre-gym",
+      "id": "P1",
+      "n": "Whey shake + 1 banana + 5 almonds",
+      "k": 260,
+      "p": 27,
+      "v": true
+    },
+    {
+      "g": "5:30 pre-gym",
+      "id": "P2",
+      "n": "Roasted chana 40 g + 3 boiled eggs",
+      "k": 355,
+      "p": 26
+    },
+    {
+      "g": "5:30 pre-gym",
+      "id": "P3",
+      "n": "Sattu drink 40 g + 2 boiled eggs",
+      "k": 290,
+      "p": 19
+    },
+    {
+      "g": "5:30 pre-gym",
+      "id": "P4",
+      "n": "Makhana 25 g + paneer cubes 80 g + 1 egg",
+      "k": 370,
+      "p": 22
+    },
+    {
+      "g": "5:30 pre-gym",
+      "id": "P5",
+      "n": "Veg day: roasted chana 40 g + paneer cubes 80 g",
+      "k": 355,
+      "p": 22,
+      "v": true
+    },
+    {
+      "g": "In the car",
+      "id": "C1",
+      "n": "Whey shake in water",
+      "k": 120,
+      "p": 24,
+      "v": true
+    },
+    {
+      "g": "In the car",
+      "id": "C2",
+      "n": "2 boiled eggs, peeled at the office",
+      "k": 140,
+      "p": 12
+    },
+    {
+      "g": "In the car",
+      "id": "C3",
+      "n": "Milk 200 ml",
+      "k": 130,
+      "p": 7,
+      "v": true
+    },
+    {
+      "g": "In the car",
+      "id": "C4",
+      "n": "Buttermilk + roasted chana 25 g",
+      "k": 130,
+      "p": 7,
+      "v": true
+    },
+    {
+      "g": "Dinner",
+      "id": "D1",
+      "n": "Grilled/tandoori chicken 120 g + large salad",
+      "k": 240,
+      "p": 28
+    },
+    {
+      "g": "Dinner",
+      "id": "D2",
+      "n": "Grilled fish or fish tikka 120 g + salad",
+      "k": 220,
+      "p": 28
+    },
+    {
+      "g": "Dinner",
+      "id": "D3",
+      "n": "Omelette (1 whole + 3 whites) + 1 mixed roti",
+      "k": 230,
+      "p": 22
+    },
+    {
+      "g": "Dinner",
+      "id": "D4",
+      "n": "Paneer tikka 80 g dry + 1 egg + salad",
+      "k": 320,
+      "p": 22
+    },
+    {
+      "g": "Dinner",
+      "id": "D5",
+      "n": "Moong dal + 1 mixed roti + 2 boiled eggs + salad",
+      "k": 330,
+      "p": 26
+    },
+    {
+      "g": "Dinner",
+      "id": "D6",
+      "n": "Veg day: paneer tikka 100 g dry + large salad",
+      "k": 305,
+      "p": 20,
+      "v": true
+    },
+    {
+      "g": "Beer night",
+      "id": "W1",
+      "n": "Pre-drinks: whey shake + roasted chana 25 g",
+      "k": 210,
+      "p": 29,
+      "v": true
+    },
+    {
+      "g": "Beer night",
+      "id": "W2",
+      "n": "Pre-drinks: 3 boiled eggs + curd 100 g",
+      "k": 270,
+      "p": 23
+    },
+    {
+      "g": "Beer night",
+      "id": "W3",
+      "n": "Pre-drinks: paneer cubes 80 g + cucumber",
+      "k": 230,
+      "p": 15,
+      "v": true
+    },
+    {
+      "g": "Beer night",
+      "id": "W4",
+      "n": "At the bar: chicken tikka 4 pc dry — this is dinner",
+      "k": 200,
+      "p": 26
+    },
+    {
+      "g": "Beer night",
+      "id": "W5",
+      "n": "3 × 500 ml pints",
+      "k": 660,
+      "p": 0
+    },
+    {
+      "g": "Saturday",
+      "id": "S1",
+      "n": "4 eggs + 1 mixed roti + ½ katori curd",
+      "k": 435,
+      "p": 32
+    },
+    {
+      "g": "Saturday",
+      "id": "S2",
+      "n": "Post-gym: whey shake + 1 banana",
+      "k": 225,
+      "p": 25,
+      "v": true
     }
   ],
   "sessions": [
