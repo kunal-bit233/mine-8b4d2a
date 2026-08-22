@@ -132,7 +132,7 @@ def cmd_deploy(repo, yes, name, mail):
     print(f"\n  Published. Live in ~60s at:\n\n      https://{acct}.github.io/{repo}/\n")
     print("  A 404 for the first minute is normal - Pages is still building.")
     print("  Next: INSTALL.md, step 2 (the Safari part).")
-    print('  To change the food later:  python manage.py update "what changed"')
+    print('  To change the plan later:  python manage.py update "what changed"')
 
 
 def cmd_update(msg):
@@ -144,10 +144,10 @@ def cmd_update(msg):
     d["updated"] = today()
     d["whatsNew"] = msg
     save(d)
-    print(f"  content.json -> v{d['version']}, {d['updated']}")
+    print(f"  plan.json -> v{d['version']}, {d['updated']}")
     commit(f"Update: {msg}")
     run(["git", "push"])
-    print(f'\n  Pushed. Her app shows "{msg}" next time she opens it (~60s).')
+    print(f'\n  Pushed. Your app shows "{msg}" next time you open it (~60s).')
 
 
 def cmd_preview():
