@@ -1,7 +1,7 @@
 {
-  "version": 4,
+  "version": 5,
   "updated": "2026-08-22",
-  "whatsNew": "Fixed: phone was serving a stale app. Refresh now really updates.",
+  "whatsNew": "Added night-hunger options and what to do about it",
   "targets": {
     "kcalWeekday": 1750,
     "kcalWeekendPool": 4200,
@@ -362,6 +362,46 @@
       "k": 225,
       "p": 25,
       "v": true
+    },
+    {
+      "g": "Hungry at night",
+      "id": "N1",
+      "n": "Curd 150 g — best option: protein, low volume, low fat",
+      "k": 90,
+      "p": 5,
+      "v": true
+    },
+    {
+      "g": "Hungry at night",
+      "id": "N2",
+      "n": "Whey or casein shake in water — most protein per calorie",
+      "k": 120,
+      "p": 24,
+      "v": true
+    },
+    {
+      "g": "Hungry at night",
+      "id": "N3",
+      "n": "Low-fat milk 200 ml, warm",
+      "k": 100,
+      "p": 7,
+      "v": true
+    },
+    {
+      "g": "Hungry at night",
+      "id": "N4",
+      "n": "Paneer cubes 50 g, plain",
+      "k": 130,
+      "p": 9,
+      "v": true
+    },
+    {
+      "g": "Hungry at night",
+      "id": "N5",
+      "n": "Roasted chana 20 g",
+      "k": 70,
+      "p": 4,
+      "v": true
     }
   ],
   "sessions": [
@@ -461,6 +501,10 @@
     {
       "t": "Never train after drinking",
       "d": "Alcohol blunts the muscle-building response to a session. Saturday morning gym, Saturday night beer — that order."
+    },
+    {
+      "t": "Hungry at night? Eat — but eat protein",
+      "d": "First check you actually ate the 5:30 meal and the car snack; if not, that's the real cause. If the hunger is genuine, curd, milk or a shake is fine — pre-sleep protein even helps overnight recovery. Chips, cookies and bread-and-butter are the problem, not eating itself: high fat and volume just before lying down is both calorie-dense and a direct reflux trigger. <b>And note: acid often feels exactly like hunger.</b> If there's any burning or burping with it, treat it as reflux first — sit up, sip water, don't lie flat. <b>If this happens more than twice a week, dinner is genuinely too small for you</b> — move about 100 kcal from lunch into dinner. A deficit you can't sleep through is a deficit you'll quit."
     }
   ],
   "beerRules": [
