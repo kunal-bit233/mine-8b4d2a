@@ -79,6 +79,7 @@
   .seg button:last-child{border-right:none}
   .seg button.on{background:var(--acc);color:#fff}
   .seg button.on.g{background:var(--ok)}
+  .seg button.on.n{background:var(--ink3)}
   .seg button.on.r{background:var(--bad)}
   .stp{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex-shrink:0}
   .stp button{appearance:none;border:none;background:var(--card);color:var(--ink);width:38px;height:38px;
@@ -321,19 +322,27 @@ function boot(){
 }
 
 /* ---------- check-in ---------- */
-function seg(id,field,cls){
+function seg(id,field,mode){
   const d=day(TODAY);
+  const cur=String(d[field]??(field==='gym'?'':0));
   $$(id+' button').forEach(b=>{
-    const v=b.dataset.v;
-    b.className=(String(d[field]??(field==='gym'?'':0))===v)?'on '+(cls||''):'';
-    b.onclick=()=>{ d[field]=(field==='gym')?v:+v; save(); seg(id,field,cls); if(field==='rf')drawTrend(); };
+    const v=b.dataset.v, on=(cur===v);
+    // green only when the answer is the one you want; grey when it isn't; red for reflux
+    let cls='';
+    if(on){
+      cls='on';
+      if(mode==='bad')       cls+=(v==='0')?' g':' r';
+      else                   cls+=(v==='0'||v==='')?' n':' g';
+    }
+    b.className=cls;
+    b.onclick=()=>{ d[field]=(field==='gym')?v:+v; save(); seg(id,field,mode); if(field==='rf')drawTrend(); };
   });
 }
 function buildCheckin(){
   const d=day(TODAY);
   const wi=$('#i-w'); wi.value=d.w??'';
   wi.oninput=()=>{ const v=parseFloat(wi.value); if(!isNaN(v))d.w=v; else delete d.w; save(); };
-  seg('#s-pr','pr','g'); seg('#s-gym','gym','g'); seg('#s-m530','m530','g'); seg('#s-rf','rf','r');
+  seg('#s-pr','pr'); seg('#s-gym','gym'); seg('#s-m530','m530'); seg('#s-rf','rf','bad');
 }
 function stepper(host,field,max){
   const d=day(TODAY), n=$(host); n.innerHTML='';

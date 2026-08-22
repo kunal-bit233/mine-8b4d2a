@@ -25,7 +25,7 @@ except Exception:
     pass
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CONTENT = os.path.join(HERE, "content.json")
+CONTENT = os.path.join(HERE, "plan.json")
 BLOCKED = ("addverb",)          # never publish from these accounts
 
 

@@ -1,8 +1,7 @@
 {
-  "version": 1,
+  "version": 2,
   "updated": "2026-08-22",
-  "whatsNew": "First version.",
-
+  "whatsNew": "Fixed check-in colours: green now only means the answer you want",
   "targets": {
     "kcalWeekday": 1750,
     "kcalWeekendPool": 4200,
@@ -16,70 +15,163 @@
     "beerKcal": 220,
     "steps": 7000
   },
-
   "slots": [
-    { "t": "8:15",  "n": "Ajwain + methi water",            "from": 5,  "to": 8,  "kcal": 0,   "p": 0 },
-    { "t": "8:45",  "n": "Breakfast",                        "from": 8,  "to": 11, "kcal": 410, "p": 27 },
-    { "t": "11:30", "n": "Mid-morning + vitamin-C fruit",    "from": 11, "to": 13, "kcal": 205, "p": 15 },
-    { "t": "1:30",  "n": "Lunch — biggest meal, salad first","from": 13, "to": 17, "kcal": 500, "p": 36 },
-    { "t": "5:30",  "n": "Pre-gym — the one that matters",   "from": 17, "to": 18, "kcal": 300, "p": 25 },
-    { "t": "7:00",  "n": "In the car",                       "from": 18, "to": 20, "kcal": 140, "p": 13 },
-    { "t": "9:00",  "n": "Dinner — smallest meal",           "from": 20, "to": 24, "kcal": 250, "p": 25 }
+    {
+      "t": "8:15",
+      "n": "Ajwain + methi water",
+      "from": 5,
+      "to": 8,
+      "kcal": 0,
+      "p": 0
+    },
+    {
+      "t": "8:45",
+      "n": "Breakfast",
+      "from": 8,
+      "to": 11,
+      "kcal": 410,
+      "p": 27
+    },
+    {
+      "t": "11:30",
+      "n": "Mid-morning + vitamin-C fruit",
+      "from": 11,
+      "to": 13,
+      "kcal": 205,
+      "p": 15
+    },
+    {
+      "t": "1:30",
+      "n": "Lunch — biggest meal, salad first",
+      "from": 13,
+      "to": 17,
+      "kcal": 500,
+      "p": 36
+    },
+    {
+      "t": "5:30",
+      "n": "Pre-gym — the one that matters",
+      "from": 17,
+      "to": 18,
+      "kcal": 300,
+      "p": 25
+    },
+    {
+      "t": "7:00",
+      "n": "In the car",
+      "from": 18,
+      "to": 20,
+      "kcal": 140,
+      "p": 13
+    },
+    {
+      "t": "9:00",
+      "n": "Dinner — smallest meal",
+      "from": 20,
+      "to": 24,
+      "kcal": 250,
+      "p": 25
+    }
   ],
-
   "sessions": [
     {
-      "id": "A", "name": "Session A", "when": "Mon / Sat",
+      "id": "A",
+      "name": "Session A",
+      "when": "Mon / Sat",
       "lifts": [
-        { "n": "Squat or leg press", "s": "3 × 8",
+        {
+          "n": "Squat or leg press",
+          "s": "3 × 8",
           "cue": "Brace your stomach before you go down. Knees track over your toes, not inward. Go at least to parallel. Drive up through the middle of your foot, not the toes.",
-          "watch": "If your lower back rounds at the bottom, you've gone deeper than your hips allow today. Stop higher." },
-        { "n": "Chest press", "s": "3 × 8",
+          "watch": "If your lower back rounds at the bottom, you've gone deeper than your hips allow today. Stop higher."
+        },
+        {
+          "n": "Chest press",
+          "s": "3 × 8",
           "cue": "Shoulder blades pulled back and down into the bench. Elbows about 45° from your body, not flared straight out. Lower under control, don't bounce.",
-          "watch": "Front-of-shoulder pain usually means elbows too flared or you're going too deep." },
-        { "n": "Seated row", "s": "3 × 10",
+          "watch": "Front-of-shoulder pain usually means elbows too flared or you're going too deep."
+        },
+        {
+          "n": "Seated row",
+          "s": "3 × 10",
           "cue": "Chest up, pull with the elbows not the hands, squeeze the shoulder blades together at the end. Let it stretch fully on the way back.",
-          "watch": "Don't rock your torso to move the weight — that's the weight being too heavy." },
-        { "n": "Overhead press", "s": "2 × 10",
+          "watch": "Don't rock your torso to move the weight — that's the weight being too heavy."
+        },
+        {
+          "n": "Overhead press",
+          "s": "2 × 10",
           "cue": "Squeeze glutes and brace so you don't lean back. Press slightly back so it finishes over your ears, not in front of your face.",
-          "watch": "Arching your lower back to press means it's too heavy." },
-        { "n": "Plank", "s": "2 × 45 s",
+          "watch": "Arching your lower back to press means it's too heavy."
+        },
+        {
+          "n": "Plank",
+          "s": "2 × 45 s",
           "cue": "Squeeze glutes, tuck ribs down, straight line from head to heels. Breathe normally.",
-          "watch": "Hips sagging means the set is over — stop rather than hold a bad position." }
+          "watch": "Hips sagging means the set is over — stop rather than hold a bad position."
+        }
       ]
     },
     {
-      "id": "B", "name": "Session B", "when": "Wed / Sat",
+      "id": "B",
+      "name": "Session B",
+      "when": "Wed / Sat",
       "lifts": [
-        { "n": "Romanian deadlift", "s": "3 × 8",
+        {
+          "n": "Romanian deadlift",
+          "s": "3 × 8",
           "cue": "Hinge at the hips, push your bum backwards. Small knee bend, then keep it fixed. Bar stays touching your legs the whole way. Stop when your hamstrings are stretched — usually just below the knee.",
-          "watch": "The most injury-prone lift here. Your back must stay flat. Start light and get someone to watch your first few sessions." },
-        { "n": "Lat pulldown", "s": "3 × 10",
+          "watch": "The most injury-prone lift here. Your back must stay flat. Start light and get someone to watch your first few sessions."
+        },
+        {
+          "n": "Lat pulldown",
+          "s": "3 × 10",
           "cue": "Chest up, pull the bar to your collarbone, elbows driving down towards your hips. Control it back up.",
-          "watch": "Don't lean way back and heave it — that's your lower back doing the work." },
-        { "n": "Incline press", "s": "3 × 10",
+          "watch": "Don't lean way back and heave it — that's your lower back doing the work."
+        },
+        {
+          "n": "Incline press",
+          "s": "3 × 10",
           "cue": "Bench at roughly 30°. Same rules as flat press: blades back, elbows tucked in a bit.",
-          "watch": "Steeper than 45° turns it into a shoulder press." },
-        { "n": "Leg curl", "s": "2 × 12",
+          "watch": "Steeper than 45° turns it into a shoulder press."
+        },
+        {
+          "n": "Leg curl",
+          "s": "2 × 12",
           "cue": "Slow on the way back — the lowering half is where hamstrings actually grow. Hips stay down on the pad.",
-          "watch": "Hips lifting off means it's too heavy." },
-        { "n": "Farmer's carry", "s": "2 × 40 m",
+          "watch": "Hips lifting off means it's too heavy."
+        },
+        {
+          "n": "Farmer's carry",
+          "s": "2 × 40 m",
           "cue": "Heavy dumbbell in each hand, stand tall, shoulders back, walk normally. Brace your stomach.",
-          "watch": "If your grip goes before 40 m that's fine — grip is meant to be the limit." }
+          "watch": "If your grip goes before 40 m that's fine — grip is meant to be the limit."
+        }
       ]
     }
   ],
-
   "progression": "Double progression. If you complete every set at the top of the rep range with good form, add the smallest available weight next session. If you miss the bottom of the range, keep the weight and try again. Do not add weight every session — you'll stall in a month.",
-
   "rules": [
-    { "t": "Protein is a floor, not a target", "d": "140 g on weekdays. Never below 120 g on a drinking day. It does not flex for beer, travel or a bad week." },
-    { "t": "Calories are a weekly pool", "d": "1,750 on weekdays banks 4,200 for Saturday and Sunday. Each 500 ml pint costs 220 of it. Your beer is a budgeted expense, not a failure." },
-    { "t": "5:30 is the whole plan", "d": "You currently go 1:30 to 6:30 on green tea alone, then drive two hours. That gap buys the samosa. Eat at 5:30 and most of the problem disappears." },
-    { "t": "Front-load the day", "d": "Dinner is the smallest meal on purpose. Late volume is what drives the chest burning." },
-    { "t": "Never train after drinking", "d": "Alcohol blunts the muscle-building response to a session. Saturday morning gym, Saturday night beer — that order." }
+    {
+      "t": "Protein is a floor, not a target",
+      "d": "140 g on weekdays. Never below 120 g on a drinking day. It does not flex for beer, travel or a bad week."
+    },
+    {
+      "t": "Calories are a weekly pool",
+      "d": "1,750 on weekdays banks 4,200 for Saturday and Sunday. Each 500 ml pint costs 220 of it. Your beer is a budgeted expense, not a failure."
+    },
+    {
+      "t": "5:30 is the whole plan",
+      "d": "You currently go 1:30 to 6:30 on green tea alone, then drive two hours. That gap buys the samosa. Eat at 5:30 and most of the problem disappears."
+    },
+    {
+      "t": "Front-load the day",
+      "d": "Dinner is the smallest meal on purpose. Late volume is what drives the chest burning."
+    },
+    {
+      "t": "Never train after drinking",
+      "d": "Alcohol blunts the muscle-building response to a session. Saturday morning gym, Saturday night beer — that order."
+    }
   ],
-
   "beerRules": [
     "Never on an empty stomach — eat the 6:30 protein meal before you leave.",
     "One glass of water per pint. Alcohol is a diuretic and you're already low.",
@@ -89,7 +181,6 @@
     "Order from the green list: chicken tikka, tandoori, seekh kebab, fish tikka, paneer tikka, shorba, salad, roasted papad, boiled chana.",
     "The red list costs more than the beer: nachos, pizza, chicken 65, anything crispy, cheese garlic bread, fries, malai gravies."
   ],
-
   "reflux": [
     "Dinner at least 2 hours before bed, 3 if you can.",
     "Green tea only with or after food, never on an empty stomach.",
@@ -97,7 +188,6 @@
     "Triggers: late large meals, alcohol, carbonation, fried and high-fat food, very spicy food, nicotine.",
     "Nicotine relaxes the valve at the top of your stomach and cuts saliva. It is probably a main cause of the burning."
   ],
-
   "gutTest": [
     "Week 1 — take besan out of the roti, keep wheat + soya + peanut.",
     "Week 2 — restore besan, take soya out.",
@@ -105,14 +195,24 @@
     "Week 4 — no carbonated drinks at all, beer included.",
     "Change only ONE thing per week. Log reflux daily. Keep what helped, restore the rest."
   ],
-
   "supplements": [
-    { "n": "Vitamin D3", "d": "Doctor — you're confirmed deficient. Needs loading doses matched to your level." },
-    { "n": "Vitamin B12", "d": "Doctor — also confirmed deficient. B12 is in the egg yolk, so eat whole eggs." },
-    { "n": "Creatine monohydrate", "d": "3–5 g daily, any time. Best-evidenced supplement for strength and lean mass." },
-    { "n": "Whey protein", "d": "1–2 scoops. It's food, and it's what makes 140 g easy instead of a chore." }
+    {
+      "n": "Vitamin D3",
+      "d": "Doctor — you're confirmed deficient. Needs loading doses matched to your level."
+    },
+    {
+      "n": "Vitamin B12",
+      "d": "Doctor — also confirmed deficient. B12 is in the egg yolk, so eat whole eggs."
+    },
+    {
+      "n": "Creatine monohydrate",
+      "d": "3–5 g daily, any time. Best-evidenced supplement for strength and lean mass."
+    },
+    {
+      "n": "Whey protein",
+      "d": "1–2 scoops. It's food, and it's what makes 140 g easy instead of a chore."
+    }
   ],
-
   "plateau": {
     "def": "A plateau is three consecutive weeks flat on BOTH weight and waist. Not one week — weight swings 1–2 kg on water and salt alone.",
     "falseAlarm": "If waist is dropping but weight is flat, it is working. Change nothing. This is the most likely false alarm you'll hit.",
