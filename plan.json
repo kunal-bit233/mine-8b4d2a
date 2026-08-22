@@ -1,7 +1,7 @@
 {
-  "version": 3,
+  "version": 4,
   "updated": "2026-08-22",
-  "whatsNew": "Food tab now has My Meals - one tap logs a whole meal from your plan",
+  "whatsNew": "Fixed: phone was serving a stale app. Refresh now really updates.",
   "targets": {
     "kcalWeekday": 1750,
     "kcalWeekendPool": 4200,

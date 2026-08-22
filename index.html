@@ -277,6 +277,7 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const el=(t,c,h)=>{const n=document.createElement(t);if(c)n.className=c;if(h!=null)n.innerHTML=h;return n};
 let PLAN=null, FOODS=[], SESS='A';
+const BUILD=4;   // bump with sw.js CACHE on every release
 
 /* ---------- store ---------- */
 const KEY='fitplan';
@@ -314,11 +315,31 @@ async function fetchAll(){
   if(!PLAN){ $('#stamp').textContent='Could not load'; return; }
   boot();
 }
-$('#refresh').onclick=()=>fetchAll();
+/* Hard refresh: update the service worker, drop its caches, reload.
+   The old build's ↻ only refetched the JSON, so a changed index.html never arrived. */
+$('#refresh').onclick=async()=>{
+  const ic=$('#refresh .mi'); ic.classList.add('spin');
+  try{
+    if(navigator.onLine){
+      if('caches' in window){
+        const ks=await caches.keys();
+        await Promise.all(ks.map(k=>caches.delete(k)));
+      }
+      if('serviceWorker' in navigator){
+        const rs=await navigator.serviceWorker.getRegistrations();
+        await Promise.all(rs.map(r=>r.update()));
+      }
+      location.reload();
+      return;
+    }
+  }catch(e){}
+  ic.classList.remove('spin');
+  fetchAll();                                  // offline: just re-read what we have
+};
 
 /* ---------- boot / render ---------- */
 function boot(){
-  $('#stamp').textContent='Updated '+nice(PLAN.updated)+' · v'+PLAN.version;
+  $('#stamp').textContent='Updated '+nice(PLAN.updated)+' · plan v'+PLAN.version+' · build '+BUILD;
   $('#tdate').textContent=nice(TODAY);
   buildCheckin(); buildSteppers(); drawLog(); drawSlots(); drawWaistAsk();
   buildSessions(); drawLifts(); drawFoods(''); drawPlan();
@@ -599,7 +620,26 @@ function drawPlan(){
 
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&PLAN){buildCheckin();drawLog();drawSlots()} });
 fetchAll();
-if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+
+/* Service worker, with a real update path.
+   Without the controllerchange reload, a new SW installs but the page you're
+   looking at keeps running the old code until you kill the app entirely. */
+if('serviceWorker' in navigator){
+  let reloading=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!reloading){ reloading=true; location.reload(); }
+  });
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    reg.addEventListener('updatefound',()=>{
+      const nw=reg.installing;
+      if(nw) nw.addEventListener('statechange',()=>{
+        if(nw.state==='installed' && navigator.serviceWorker.controller) nw.postMessage('skipWaiting');
+      });
+    });
+    // check for a new build whenever the app comes back to the foreground
+    document.addEventListener('visibilitychange',()=>{ if(!document.hidden) reg.update().catch(()=>{}); });
+  }).catch(()=>{});
+}
 </script>
 </body>
 </html>
